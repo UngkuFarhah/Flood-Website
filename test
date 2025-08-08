@@ -1,0 +1,23 @@
+<table>
+                <tr>
+                    <th>Resource Type</th>
+                    <th>Resource Name</th>
+                    <th>Status</th>
+                    <th>Request Date</th>
+                </tr>
+
+                <?php
+                if ($result->num_rows > 0) {
+                    while ($row = $result->fetch_assoc()) {
+                        echo "<tr>";
+                        echo "<td>" . htmlspecialchars($row['resource_type']) . "</td>";
+                        echo "<td>" . htmlspecialchars($row['type_name']) . "</td>";
+                        echo "<td>" . htmlspecialchars($row['request_status']) . "</td>"; // You can display status based on status codes
+                        echo "<td>" . date('d F Y', strtotime($row['request_date'])) . "</td>";
+                        echo "</tr>";
+                    }
+                } else {
+                    echo "<tr><td colspan='4'>No requests found.</td></tr>";
+                }
+                ?>
+            </table>
